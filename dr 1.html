@@ -1,0 +1,1193 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dr. Ahmed Nagy Clinic</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #1a73e8;
+            --secondary-color: #34a853;
+            --accent-color: #ea4335;
+            --light-color: #f8f9fa;
+            --dark-color: #202124;
+            --gray-color: #5f6368;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+            
+            /* ألوان الوضع الداكن */
+            --bg-color: #f5f7fa;
+            --card-bg: #ffffff;
+            --text-color: #202124;
+            --border-color: #e0e0e0;
+        }
+
+        .dark-mode {
+            --bg-color: #1a1a1a;
+            --card-bg: #2d2d2d;
+            --text-color: #f0f0f0;
+            --border-color: #444;
+            --gray-color: #aaa;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            min-height: 100vh;
+            transition: var(--transition);
+        }
+        
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* شريط التحكم العلوي */
+        .control-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding: 15px 20px;
+            background: var(--card-bg);
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+        }
+        
+        .theme-toggle, .lang-toggle {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            padding: 10px 15px;
+            border-radius: 50px;
+            background: var(--light-color);
+            transition: var(--transition);
+        }
+        
+        .theme-toggle:hover, .lang-toggle:hover {
+            background: #e8f0fe;
+            transform: translateY(-2px);
+        }
+        
+        .dark-mode .theme-toggle, .dark-mode .lang-toggle {
+            background: #3d3d3d;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary-color), #0d47a1);
+            color: white;
+            padding: 30px 0;
+            text-align: center;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23ffffff" fill-opacity="0.1" d="M0,96L48,112C96,128,192,160,288,186.7C384,213,480,235,576,213.3C672,192,768,128,864,128C960,128,1056,192,1152,192C1248,192,1344,128,1392,96L1440,64L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>');
+            background-size: cover;
+            background-position: center;
+        }
+        
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            position: relative;
+        }
+        
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            position: relative;
+        }
+        
+        .clinic-info {
+            margin-bottom: 30px;
+            background-color: var(--card-bg);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 1px solid var(--border-color);
+        }
+        
+        .clinic-info:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+        }
+        
+        .clinic-info h2 {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--secondary-color);
+            padding-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .clinic-info h2 i {
+            color: var(--secondary-color);
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .service-card {
+            background: var(--light-color);
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid var(--primary-color);
+            transition: var(--transition);
+        }
+        
+        .dark-mode .service-card {
+            background: #3d3d3d;
+        }
+        
+        .service-card:hover {
+            transform: translateX(5px);
+            background: #e8f0fe;
+        }
+        
+        .dark-mode .service-card:hover {
+            background: #4d4d4d;
+        }
+        
+        .service-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .service-card p {
+            color: var(--gray-color);
+            font-size: 0.95rem;
+        }
+        
+        .search-section {
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+        }
+        
+        .search-box {
+            flex-grow: 1;
+            position: relative;
+        }
+        
+        .search-box input {
+            width: 100%;
+            padding: 15px 50px 15px 20px;
+            border: 2px solid var(--border-color);
+            border-radius: 50px;
+            font-size: 16px;
+            transition: var(--transition);
+            background: var(--card-bg);
+            color: var(--text-color);
+        }
+        
+        .search-box input:focus {
+            border-color: var(--primary-color);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.2);
+        }
+        
+        .search-box i {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gray-color);
+        }
+        
+        .btn {
+            padding: 15px 25px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-color), #0d47a1);
+            color: white;
+            box-shadow: 0 4px 10px rgba(26, 115, 232, 0.3);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(26, 115, 232, 0.4);
+        }
+        
+        .btn-danger {
+            background: linear-gradient(135deg, var(--accent-color), #b71c1c);
+            color: white;
+            box-shadow: 0 4px 10px rgba(234, 67, 53, 0.3);
+        }
+        
+        .btn-danger:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(234, 67, 53, 0.4);
+        }
+        
+        .btn-success {
+            background: linear-gradient(135deg, var(--secondary-color), #1b5e20);
+            color: white;
+            box-shadow: 0 4px 10px rgba(52, 168, 83, 0.3);
+        }
+        
+        .btn-success:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(52, 168, 83, 0.4);
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background-color: var(--card-bg);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+        }
+        
+        th, td {
+            padding: 18px;
+            text-align: right;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        th {
+            background: linear-gradient(135deg, var(--primary-color), #0d47a1);
+            color: white;
+            font-weight: 600;
+            position: relative;
+        }
+        
+        th::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--secondary-color);
+        }
+        
+        tr {
+            transition: var(--transition);
+        }
+        
+        tr:hover {
+            background-color: rgba(26, 115, 232, 0.05);
+            transform: scale(1.01);
+        }
+        
+        .dark-mode tr:hover {
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+        
+        .actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(5px);
+        }
+        
+        .modal-content {
+            background-color: var(--card-bg);
+            padding: 30px;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 700px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            animation: modalFade 0.4s;
+            max-height: 90vh;
+            overflow-y: auto;
+            border: 1px solid var(--border-color);
+        }
+        
+        @keyframes modalFade {
+            from { opacity: 0; transform: translateY(-50px) scale(0.9); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 15px;
+        }
+        
+        .close {
+            font-size: 28px;
+            cursor: pointer;
+            color: var(--gray-color);
+            transition: var(--transition);
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+        
+        .close:hover {
+            color: var(--accent-color);
+            background: var(--light-color);
+        }
+        
+        .dark-mode .close:hover {
+            background: #3d3d3d;
+        }
+        
+        .form-row {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .form-group {
+            flex: 1;
+            margin-bottom: 0;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+        
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid var(--border-color);
+            border-radius: 10px;
+            font-size: 16px;
+            transition: var(--transition);
+            background: var(--card-bg);
+            color: var(--text-color);
+        }
+        
+        .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+            border-color: var(--primary-color);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.2);
+        }
+        
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+        
+        .modal-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 15px;
+            margin-top: 25px;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 25px;
+            color: var(--gray-color);
+            border-top: 1px solid var(--border-color);
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: var(--gray-color);
+        }
+        
+        .empty-state i {
+            font-size: 60px;
+            margin-bottom: 20px;
+            color: var(--border-color);
+        }
+        
+        @media (max-width: 768px) {
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+            
+            .search-section {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .actions {
+                flex-direction: column;
+            }
+            
+            table {
+                display: block;
+                overflow-x: auto;
+            }
+            
+            header h1 {
+                font-size: 2rem;
+            }
+            
+            .control-bar {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- شريط التحكم في اللغة والوضع -->
+        <div class="control-bar">
+            <div class="theme-toggle" id="themeToggle">
+                <i class="fas fa-moon"></i>
+                <span id="themeText">الوضع الداكن</span>
+            </div>
+            <div class="lang-toggle" id="langToggle">
+                <i class="fas fa-globe"></i>
+                <span id="langText">English</span>
+            </div>
+        </div>
+        
+        <header>
+            <h1 id="headerTitle">د. أحمد ناجى - العيادة الطبية</h1>
+            <p id="headerSubtitle">رعاية طبية متكاملة لصحة أفضل</p>
+        </header>
+        
+        <section class="clinic-info">
+            <h2><i class="fas fa-stethoscope"></i> <span id="servicesTitle">الخدمات الطبية المقدمة</span></h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <h3><i class="fas fa-heartbeat"></i> <span class="service-title">الطب الباطني</span></h3>
+                    <p class="service-desc">تشخيص وعلاج الأمراض الباطنية والحالات المزمنة</p>
+                </div>
+                <div class="service-card">
+                    <h3><i class="fas fa-file-medical"></i> <span class="service-title">فحوصات طبية</span></h3>
+                    <p class="service-desc">فحوصات طبية دورية شاملة ورعاية وقائية</p>
+                </div>
+                <div class="service-card">
+                    <h3><i class="fas fa-pills"></i> <span class="service-title">وصفات طبية</span></h3>
+                    <p class="service-desc">وصف الأدوية المناسبة وخطط العلاج المتكاملة</p>
+                </div>
+                <div class="service-card">
+                    <h3><i class="fas fa-user-md"></i> <span class="service-title">استشارات متخصصة</span></h3>
+                    <p class="service-desc">استشارات طبية متخصصة ونصائح للرعاية الصحية</p>
+                </div>
+                <div class="service-card">
+                    <h3><i class="fas fa-procedures"></i> <span class="service-title">متابعة الرعاية</span></h3>
+                    <p class="service-desc">متابعة مستمرة ورعاية ما بعد العلاج للتعافي الأمثل</p>
+                </div>
+                <div class="service-card">
+                    <h3><i class="fas fa-notes-medical"></i> <span class="service-title">تقارير طبية</span></h3>
+                    <p class="service-desc">تقارير طبية مفصلة وتوثيق كامل للمرضى</p>
+                </div>
+            </div>
+        </section>
+        
+        <section class="search-section">
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="ابحث عن مريض بالاسم...">
+                <i class="fas fa-search"></i>
+            </div>
+            <button class="btn btn-primary" id="addPatientBtn">
+                <i class="fas fa-plus"></i> <span id="addPatientText">إضافة مريض جديد</span>
+            </button>
+        </section>
+        
+        <section class="patients-table">
+            <table id="patientsTable">
+                <thead>
+                    <tr>
+                        <th id="thName">اسم المريض</th>
+                        <th id="thCondition">الشكوى/التشخيص</th>
+                        <th id="thMedication">الدواء الموصوف</th>
+                        <th id="thAppointment">موعد الكشف</th>
+                        <th id="thFollowUp">موعد الإعادة</th>
+                        <th id="thActions">الإجراءات</th>
+                    </tr>
+                </thead>
+                <tbody id="patientsTableBody">
+                    <!-- سيتم ملء البيانات هنا بواسطة JavaScript -->
+                </tbody>
+            </table>
+        </section>
+        
+        <footer>
+            <p id="footerText">جميع الحقوق محفوظة © عيادة د. أحمد ناجى 2025</p>
+        </footer>
+    </div>
+    
+    <!-- نموذج إضافة/تعديل المريض -->
+    <div class="modal" id="patientModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">إضافة مريض جديد</h2>
+                <span class="close" id="closeModal">&times;</span>
+            </div>
+            <form id="patientForm">
+                <input type="hidden" id="patientId">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="patientName" id="labelName">اسم المريض</label>
+                        <input type="text" id="patientName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="patientAge" id="labelAge">عمر المريض</label>
+                        <input type="number" id="patientAge" min="1" max="120">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="patientCondition" id="labelCondition">الشكوى/التشخيص</label>
+                    <textarea id="patientCondition" required></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="patientMedication" id="labelMedication">الدواء الموصوف</label>
+                    <input type="text" id="patientMedication" required>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="appointmentDate" id="labelAppointment">موعد الكشف</label>
+                        <input type="date" id="appointmentDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="followUpDate" id="labelFollowUp">موعد الإعادة</label>
+                        <input type="date" id="followUpDate" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="notes" id="labelNotes">ملاحظات إضافية</label>
+                    <textarea id="notes" placeholder="أي معلومات إضافية عن المريض..."></textarea>
+                </div>
+                
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-danger" id="cancelBtn">إلغاء</button>
+                    <button type="submit" class="btn btn-success" id="savePatientBtn">
+                        <i class="fas fa-save"></i> <span id="savePatientText">حفظ بيانات المريض</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // بيانات الترجمة
+        const translations = {
+            ar: {
+                themeText: "الوضع الداكن",
+                langText: "English",
+                headerTitle: "د. أحمد ناجى - العيادة الطبية",
+                headerSubtitle: "رعاية طبية متكاملة لصحة أفضل",
+                servicesTitle: "الخدمات الطبية المقدمة",
+                serviceTitles: [
+                    "الطب الباطني",
+                    "فحوصات طبية", 
+                    "وصفات طبية",
+                    "استشارات متخصصة",
+                    "متابعة الرعاية",
+                    "تقارير طبية"
+                ],
+                serviceDescriptions: [
+                    "تشخيص وعلاج الأمراض الباطنية والحالات المزمنة",
+                    "فحوصات طبية دورية شاملة ورعاية وقائية",
+                    "وصف الأدوية المناسبة وخطط العلاج المتكاملة",
+                    "استشارات طبية متخصصة ونصائح للرعاية الصحية",
+                    "متابعة مستمرة ورعاية ما بعد العلاج للتعافي الأمثل",
+                    "تقارير طبية مفصلة وتوثيق كامل للمرضى"
+                ],
+                searchPlaceholder: "ابحث عن مريض بالاسم...",
+                addPatientText: "إضافة مريض جديد",
+                thName: "اسم المريض",
+                thCondition: "الشكوى/التشخيص", 
+                thMedication: "الدواء الموصوف",
+                thAppointment: "موعد الكشف",
+                thFollowUp: "موعد الإعادة",
+                thActions: "الإجراءات",
+                footerText: "جميع الحقوق محفوظة © عيادة د. أحمد ناجى 2025",
+                modalTitles: {
+                    add: "إضافة مريض جديد",
+                    edit: "تعديل بيانات المريض"
+                },
+                labelName: "اسم المريض",
+                labelAge: "عمر المريض",
+                labelCondition: "الشكوى/التشخيص",
+                labelMedication: "الدواء الموصوف", 
+                labelAppointment: "موعد الكشف",
+                labelFollowUp: "موعد الإعادة",
+                labelNotes: "ملاحظات إضافية",
+                notesPlaceholder: "أي معلومات إضافية عن المريض...",
+                cancelBtn: "إلغاء",
+                savePatientText: "حفظ بيانات المريض",
+                editBtn: "تعديل",
+                deleteBtn: "حذف",
+                emptyState: {
+                    icon: "fas fa-user-injured",
+                    title: "لا توجد بيانات للمرضى",
+                    description: 'انقر على زر "إضافة مريض جديد" لإضافة أول مريض'
+                },
+                notifications: {
+                    add: "تم إضافة المريض بنجاح",
+                    edit: "تم تعديل بيانات المريض بنجاح", 
+                    delete: "تم حذف بيانات المريض بنجاح"
+                },
+                deleteConfirm: "هل أنت متأكد من حذف بيانات هذا المريض؟"
+            },
+            en: {
+                themeText: "Dark Mode", 
+                langText: "العربية",
+                headerTitle: "Dr. Ahmed Nagy Clinic",
+                headerSubtitle: "Comprehensive Medical Care for Better Health",
+                servicesTitle: "Our Medical Services",
+                serviceTitles: [
+                    "Internal Medicine",
+                    "Health Checkups",
+                    "Prescription & Treatment", 
+                    "Specialist Consultations",
+                    "Follow-up Care",
+                    "Medical Reports"
+                ],
+                serviceDescriptions: [
+                    "Diagnosis and treatment of internal diseases and chronic conditions",
+                    "Comprehensive periodic medical examinations and preventive care",
+                    "Appropriate medication prescriptions and treatment plans",
+                    "Expert medical consultations and specialized healthcare advice", 
+                    "Continuous monitoring and post-treatment care for optimal recovery",
+                    "Detailed medical reports and documentation for patients"
+                ],
+                searchPlaceholder: "Search for a patient by name...",
+                addPatientText: "Add New Patient",
+                thName: "Patient Name",
+                thCondition: "Condition/Diagnosis",
+                thMedication: "Prescribed Medication", 
+                thAppointment: "Appointment Date",
+                thFollowUp: "Follow-up Date",
+                thActions: "Actions",
+                footerText: "All Rights Reserved © Dr. Ahmed Nagy Clinic 2025",
+                modalTitles: {
+                    add: "Add New Patient",
+                    edit: "Edit Patient Data"
+                },
+                labelName: "Patient Name",
+                labelAge: "Patient Age", 
+                labelCondition: "Condition/Diagnosis",
+                labelMedication: "Prescribed Medication",
+                labelAppointment: "Appointment Date",
+                labelFollowUp: "Follow-up Date",
+                labelNotes: "Additional Notes",
+                notesPlaceholder: "Any additional information about the patient...",
+                cancelBtn: "Cancel",
+                savePatientText: "Save Patient Data", 
+                editBtn: "Edit",
+                deleteBtn: "Delete",
+                emptyState: {
+                    icon: "fas fa-user-injured",
+                    title: "No Patient Data",
+                    description: 'Click the "Add New Patient" button to add your first patient'
+                },
+                notifications: {
+                    add: "Patient added successfully",
+                    edit: "Patient data updated successfully",
+                    delete: "Patient data deleted successfully" 
+                },
+                deleteConfirm: "Are you sure you want to delete this patient's data?"
+            }
+        };
+
+        // بيانات المثال
+        let patients = JSON.parse(localStorage.getItem('clinicPatients')) || [
+            {
+                id: 1,
+                name: "Mohamed El-Sayed",
+                age: 45,
+                condition: "Hypertension (High Blood Pressure)",
+                medication: "Adalat 20mg once daily",
+                appointmentDate: "2023-10-15",
+                followUpDate: "2023-11-15",
+                notes: "Patient needs to monitor blood pressure daily"
+            },
+            {
+                id: 2,
+                name: "Fatma Mahmoud", 
+                age: 52,
+                condition: "Type 2 Diabetes",
+                medication: "Metformin 500mg twice daily",
+                appointmentDate: "2023-10-20",
+                followUpDate: "2023-11-20", 
+                notes: "Recommended diet control and regular exercise"
+            },
+            {
+                id: 3,
+                name: "Ahmed Ali",
+                age: 32,
+                condition: "Severe Cold and Flu", 
+                medication: "Paracetamol, Antibiotic course",
+                appointmentDate: "2023-10-25",
+                followUpDate: "2023-11-05",
+                notes: "Advised rest and hydration"
+            }
+        ];
+
+        // العناصر
+        const patientsTableBody = document.getElementById('patientsTableBody');
+        const patientModal = document.getElementById('patientModal');
+        const patientForm = document.getElementById('patientForm');
+        const modalTitle = document.getElementById('modalTitle');
+        const closeModal = document.getElementById('closeModal');
+        const cancelBtn = document.getElementById('cancelBtn');
+        const addPatientBtn = document.getElementById('addPatientBtn');
+        const searchInput = document.getElementById('searchInput');
+        const patientIdInput = document.getElementById('patientId');
+        const patientNameInput = document.getElementById('patientName');
+        const patientAgeInput = document.getElementById('patientAge');
+        const patientConditionInput = document.getElementById('patientCondition');
+        const patientMedicationInput = document.getElementById('patientMedication');
+        const appointmentDateInput = document.getElementById('appointmentDate');
+        const followUpDateInput = document.getElementById('followUpDate');
+        const notesInput = document.getElementById('notes');
+        const themeToggle = document.getElementById('themeToggle');
+        const langToggle = document.getElementById('langToggle');
+        const themeText = document.getElementById('themeText');
+        const langText = document.getElementById('langText');
+
+        // حالة التطبيق
+        let currentLang = 'ar';
+        let isDarkMode = localStorage.getItem('darkMode') === 'true';
+
+        // تطبيق الوضع الداكن
+        function applyDarkMode() {
+            if (isDarkMode) {
+                document.body.classList.add('dark-mode');
+                themeText.textContent = currentLang === 'ar' ? 'الوضع الفاتح' : 'Light Mode';
+                themeToggle.innerHTML = `<i class="fas fa-sun"></i><span id="themeText">${themeText.textContent}</span>`;
+            } else {
+                document.body.classList.remove('dark-mode');
+                themeText.textContent = currentLang === 'ar' ? 'الوضع الداكن' : 'Dark Mode';
+                themeToggle.innerHTML = `<i class="fas fa-moon"></i><span id="themeText">${themeText.textContent}</span>`;
+            }
+            localStorage.setItem('darkMode', isDarkMode);
+        }
+
+        // تغيير اللغة
+        function changeLanguage(lang) {
+            currentLang = lang;
+            localStorage.setItem('language', lang);
+            
+            const t = translations[lang];
+            
+            // تحديث النصوص
+            document.getElementById('headerTitle').textContent = t.headerTitle;
+            document.getElementById('headerSubtitle').textContent = t.headerSubtitle;
+            document.getElementById('servicesTitle').textContent = t.servicesTitle;
+            document.getElementById('searchInput').placeholder = t.searchPlaceholder;
+            document.getElementById('addPatientText').textContent = t.addPatientText;
+            document.getElementById('thName').textContent = t.thName;
+            document.getElementById('thCondition').textContent = t.thCondition;
+            document.getElementById('thMedication').textContent = t.thMedication;
+            document.getElementById('thAppointment').textContent = t.thAppointment;
+            document.getElementById('thFollowUp').textContent = t.thFollowUp;
+            document.getElementById('thActions').textContent = t.thActions;
+            document.getElementById('footerText').textContent = t.footerText;
+            document.getElementById('labelName').textContent = t.labelName;
+            document.getElementById('labelAge').textContent = t.labelAge;
+            document.getElementById('labelCondition').textContent = t.labelCondition;
+            document.getElementById('labelMedication').textContent = t.labelMedication;
+            document.getElementById('labelAppointment').textContent = t.labelAppointment;
+            document.getElementById('labelFollowUp').textContent = t.labelFollowUp;
+            document.getElementById('labelNotes').textContent = t.labelNotes;
+            document.getElementById('notes').placeholder = t.notesPlaceholder;
+            document.getElementById('cancelBtn').textContent = t.cancelBtn;
+            document.getElementById('savePatientText').textContent = t.savePatientText;
+            document.getElementById('langText').textContent = t.langText;
+            
+            // تحديث عناوين الخدمات
+            document.querySelectorAll('.service-title').forEach((el, index) => {
+                el.textContent = t.serviceTitles[index];
+            });
+            
+            // تحديث أوصاف الخدمات
+            document.querySelectorAll('.service-desc').forEach((el, index) => {
+                el.textContent = t.serviceDescriptions[index];
+            });
+            
+            // تحديث اتجاه الصفحة
+            document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+            document.documentElement.lang = lang;
+            
+            // إعادة تطبيق الوضع الداكن لتحديث النصوص
+            applyDarkMode();
+            
+            // إعادة عرض المرضى لتحديث النصوص
+            renderPatients();
+        }
+
+        // عرض المرضى في الجدول
+        function renderPatients(patientsList = patients) {
+            patientsTableBody.innerHTML = '';
+            
+            if (patientsList.length === 0) {
+                const t = translations[currentLang];
+                patientsTableBody.innerHTML = `
+                    <tr>
+                        <td colspan="6" class="empty-state">
+                            <i class="${t.emptyState.icon}"></i>
+                            <h3>${t.emptyState.title}</h3>
+                            <p>${t.emptyState.description}</p>
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+            
+            patientsList.forEach(patient => {
+                const row = document.createElement('tr');
+                const t = translations[currentLang];
+                
+                row.innerHTML = `
+                    <td>
+                        <strong>${patient.name}</strong>
+                        ${patient.age ? `<br><small>${currentLang === 'ar' ? 'العمر: ' : 'Age: '}${patient.age}</small>` : ''}
+                    </td>
+                    <td>${patient.condition}</td>
+                    <td>${patient.medication}</td>
+                    <td>${formatDate(patient.appointmentDate)}</td>
+                    <td>${formatDate(patient.followUpDate)}</td>
+                    <td class="actions">
+                        <button class="btn btn-primary edit-btn" data-id="${patient.id}">
+                            <i class="fas fa-edit"></i> ${t.editBtn}
+                        </button>
+                        <button class="btn btn-danger delete-btn" data-id="${patient.id}">
+                            <i class="fas fa-trash"></i> ${t.deleteBtn}
+                        </button>
+                    </td>
+                `;
+                patientsTableBody.appendChild(row);
+            });
+            
+            // إضافة مستمعي الأحداث للأزرار
+            document.querySelectorAll('.edit-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const patientId = parseInt(e.target.closest('.edit-btn').getAttribute('data-id'));
+                    editPatient(patientId);
+                });
+            });
+            
+            document.querySelectorAll('.delete-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const patientId = parseInt(e.target.closest('.delete-btn').getAttribute('data-id'));
+                    deletePatient(patientId);
+                });
+            });
+        }
+
+        // تنسيق التاريخ
+        function formatDate(dateString) {
+            if (!dateString) return currentLang === 'ar' ? "غير محدد" : "Not set";
+            
+            const options = { year: 'numeric', month: 'long', day: 'numeric' };
+            return new Date(dateString).toLocaleDateString(currentLang === 'ar' ? 'ar-EG' : 'en-US', options);
+        }
+
+        // فتح النموذج لإضافة مريض جديد
+        function openAddPatientModal() {
+            const t = translations[currentLang];
+            modalTitle.textContent = t.modalTitles.add;
+            patientForm.reset();
+            patientIdInput.value = '';
+            
+            // تعيين التواريخ الافتراضية
+            const today = new Date();
+            const nextMonth = new Date(today);
+            nextMonth.setMonth(today.getMonth() + 1);
+            
+            appointmentDateInput.value = today.toISOString().split('T')[0];
+            followUpDateInput.value = nextMonth.toISOString().split('T')[0];
+            
+            patientModal.style.display = 'flex';
+        }
+
+        // فتح النموذج لتعديل مريض
+        function editPatient(id) {
+            const patient = patients.find(p => p.id === id);
+            if (patient) {
+                const t = translations[currentLang];
+                modalTitle.textContent = t.modalTitles.edit;
+                patientIdInput.value = patient.id;
+                patientNameInput.value = patient.name;
+                patientAgeInput.value = patient.age || '';
+                patientConditionInput.value = patient.condition;
+                patientMedicationInput.value = patient.medication;
+                appointmentDateInput.value = patient.appointmentDate;
+                followUpDateInput.value = patient.followUpDate;
+                notesInput.value = patient.notes || '';
+                patientModal.style.display = 'flex';
+            }
+        }
+
+        // حذف مريض
+        function deletePatient(id) {
+            const t = translations[currentLang];
+            if (confirm(t.deleteConfirm)) {
+                patients = patients.filter(p => p.id !== id);
+                saveToLocalStorage();
+                renderPatients();
+                
+                // إشعار بصري
+                showNotification(t.notifications.delete, 'danger');
+            }
+        }
+
+        // حفظ البيانات في localStorage
+        function saveToLocalStorage() {
+            localStorage.setItem('clinicPatients', JSON.stringify(patients));
+            
+            // حفظ نسخة احتياطية لمدة 10 سنوات
+            const backupData = {
+                patients: patients,
+                timestamp: new Date().toISOString(),
+                expiry: new Date(Date.now() + 10 * 365 * 24 * 60 * 60 * 1000).toISOString()
+            };
+            localStorage.setItem('clinicPatientsBackup', JSON.stringify(backupData));
+        }
+
+        // البحث عن المرضى
+        function searchPatients() {
+            const searchTerm = searchInput.value.toLowerCase();
+            if (searchTerm.trim() === '') {
+                renderPatients();
+                return;
+            }
+            
+            const filteredPatients = patients.filter(patient => 
+                patient.name.toLowerCase().includes(searchTerm) ||
+                patient.condition.toLowerCase().includes(searchTerm) ||
+                patient.medication.toLowerCase().includes(searchTerm)
+            );
+            renderPatients(filteredPatients);
+        }
+
+        // إظهار الإشعارات
+        function showNotification(message, type = 'success') {
+            // إنشاء عنصر الإشعار
+            const notification = document.createElement('div');
+            notification.textContent = message;
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                padding: 15px 25px;
+                border-radius: 10px;
+                color: white;
+                font-weight: 600;
+                z-index: 10000;
+                box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+                animation: slideIn 0.3s ease;
+                max-width: 400px;
+            `;
+            
+            if (type === 'success') {
+                notification.style.background = 'linear-gradient(135deg, var(--secondary-color), #1b5e20)';
+            } else if (type === 'danger') {
+                notification.style.background = 'linear-gradient(135deg, var(--accent-color), #b71c1c)';
+            } else {
+                notification.style.background = 'linear-gradient(135deg, var(--primary-color), #0d47a1)';
+            }
+            
+            document.body.appendChild(notification);
+            
+            // إزالة الإشعار بعد 3 ثوان
+            setTimeout(() => {
+                notification.style.animation = 'slideOut 0.3s ease';
+                setTimeout(() => {
+                    if (notification.parentNode) {
+                        notification.parentNode.removeChild(notification);
+                    }
+                }, 300);
+            }, 3000);
+        }
+
+        // إضافة أنماط للرسوم المتحركة للإشعارات
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideIn {
+                from { transform: translateX(100%); opacity: 0; }
+                to { transform: translateX(0); opacity: 1; }
+            }
+            
+            @keyframes slideOut {
+                from { transform: translateX(0); opacity: 1; }
+                to { transform: translateX(100%); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // إضافة مستمعي الأحداث
+        addPatientBtn.addEventListener('click', openAddPatientModal);
+        
+        closeModal.addEventListener('click', () => {
+            patientModal.style.display = 'none';
+        });
+        
+        cancelBtn.addEventListener('click', () => {
+            patientModal.style.display = 'none';
+        });
+        
+        // النقر خارج النموذغ لإغلاقه
+        window.addEventListener('click', (e) => {
+            if (e.target === patientModal) {
+                patientModal.style.display = 'none';
+            }
+        });
+        
+        // تقديم النموذج
+        patientForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const patientData = {
+                id: patientIdInput.value ? parseInt(patientIdInput.value) : Date.now(),
+                name: patientNameInput.value,
+                age: patientAgeInput.value ? parseInt(patientAgeInput.value) : null,
+                condition: patientConditionInput.value,
+                medication: patientMedicationInput.value,
+                appointmentDate: appointmentDateInput.value,
+                followUpDate: followUpDateInput.value,
+                notes: notesInput.value
+            };
+            
+            const t = translations[currentLang];
+            
+            if (patientIdInput.value) {
+                // تعديل مريض موجود
+                const index = patients.findIndex(p => p.id === parseInt(patientIdInput.value));
+                if (index !== -1) {
+                    patients[index] = patientData;
+                    showNotification(t.notifications.edit, 'success');
+                }
+            } else {
+                // إضافة مريض جديد
+                patients.push(patientData);
+                showNotification(t.notifications.add, 'success');
+            }
+            
+            saveToLocalStorage();
+            renderPatients();
+            patientModal.style.display = 'none';
+        });
+        
+        // البحث أثناء الكتابة
+        searchInput.addEventListener('input', searchPatients);
+        
+        // تبديل الوضع الداكن
+        themeToggle.addEventListener('click', () => {
+            isDarkMode = !isDarkMode;
+            applyDarkMode();
+        });
+        
+        // تبديل اللغة
+        langToggle.addEventListener('click', () => {
+            currentLang = currentLang === 'ar' ? 'en' : 'ar';
+            changeLanguage(currentLang);
+        });
+
+        // التهيئة الأولية
+        function initializeApp() {
+            // تحميل الإعدادات المحفوظة
+            const savedLang = localStorage.getItem('language');
+            if (savedLang) {
+                currentLang = savedLang;
+            }
+            
+            const savedDarkMode = localStorage.getItem('darkMode');
+            if (savedDarkMode !== null) {
+                isDarkMode = savedDarkMode === 'true';
+            }
+            
+            // تطبيق الإعدادات
+            changeLanguage(currentLang);
+            applyDarkMode();
+            renderPatients();
+            
+            // التحقق من وجود نسخة احتياطية واستعادتها إذا لزم الأمر
+            const backupData = localStorage.getItem('clinicPatientsBackup');
+            if (backupData) {
+                const backup = JSON.parse(backupData);
+                const expiryDate = new Date(backup.expiry);
+                if (new Date() > expiryDate) {
+                    localStorage.removeItem('clinicPatientsBackup');
+                }
+            }
+            
+            // إذا لم توجد بيانات حالية، تحقق من وجود نسخة احتياطية
+            if (!localStorage.getItem('clinicPatients') && backupData) {
+                const backup = JSON.parse(backupData);
+                patients = backup.patients;
+                saveToLocalStorage();
+                renderPatients();
+            }
+        }
+
+        // تشغيل التطبيق عند تحميل الصفحة
+        window.addEventListener('load', initializeApp);
+    </script>
+</body>
+</html>
